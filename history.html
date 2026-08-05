@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our History | Ammega Model School</title>
+  <style>
+    /* Color Palette Variables */
+:root {
+  --maroon-primary: #800020;
+  --maroon-dark: #5c0017;
+  --maroon-light: #f9f1f2;
+  --white: #ffffff;
+  --text-dark: #2d2d2d;
+  --text-muted: #666666;
+  --light-gray: #f4f4f4;
+}
+
+/* Reset and Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Georgia', serif; /* Classic academic feel */
+  color: var(--text-dark);
+  background-color: var(--white);
+  line-height: 1.6;
+}
+
+/* Clean White Sticky Navbar */
+.navbar {
+  background-color: var(--white);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 15px 0;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+/* Space for School Logo */
+.logo-area {
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  max-height: 50px;
+  width: auto;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.nav-links a {
+  font-family: 'Arial', sans-serif;
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover, 
+.nav-links a.active {
+  color: var(--maroon-primary);
+}
+
+/* Hero Section with Maroon Tone Overlay */
+.history-hero {
+  background-color: var(--maroon-dark);
+  background-image: linear-gradient(rgba(128, 0, 32, 0.85), rgba(92, 0, 23, 0.95)), url('https://via.placeholder.com/1920x600');
+  background-size: cover;
+  background-position: center;
+  color: var(--white);
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.history-hero h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.history-hero p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  font-family: 'Arial', sans-serif;
+  opacity: 0.9;
+}
+
+/* History Content Area */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.intro-text {
+  text-align: center;
+  padding: 60px 0 40px 0;
+}
+
+.intro-text h2 {
+  color: var(--maroon-primary);
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+}
+
+.intro-text p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* Elegant Timeline Structure */
+.timeline {
+  position: relative;
+  padding: 40px 0;
+}
+
+/* Vertical Spine Line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 31px;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background-color: var(--maroon-light);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 40px;
+  padding-left: 80px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 20px;
+  top: 4px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background-color: var(--maroon-primary);
+  border: 4px solid var(--white);
+  box-shadow: 0 0 0 3px var(--maroon-light);
+  z-index: 2;
+}
+
+.timeline-date {
+  font-family: 'Arial', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--maroon-primary);
+  margin-bottom: 5px;
+}
+
+.timeline-content {
+  background-color: var(--white);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-left: 4px solid var(--maroon-primary);
+  padding: 24px;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.timeline-content h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+.timeline-content p {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* Footer Section */
+.history-footer {
+  background-color: var(--light-gray);
+  border-top: 1px solid rgba(0,0,0,0.05);
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 60px;
+  font-family: 'Arial', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Responsive Styles for Mobile Devices */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .history-hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .timeline-item {
+    padding-left: 60px;
+  }
+  
+  .timeline::before {
+    left: 21px;
+  }
+  
+  .timeline-dot {
+    left: 10px;
+  }
+}
+/* Base Footer Styles */
+.site-footer {
+    background-color:white;
+    color: #9ca3af; /* Light gray text */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 60px 0 20px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 40px;
+}
+/* Typography & Headings */
+.footer-column h4 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  position: relative;
+}
+.footer-logo {
+  color: #431a1a;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+.footer-logo span {
+  color: #3b82f6; /* Vibrant blue accent */
+}
+/* Links formatting */
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-column ul li {
+  margin-bottom: 12px;
+}
+.footer-column a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.footer-column a:hover {
+  color: #3b82f6;
+}
+/* Social Icons Placeholder */
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: #1f2937;
+  color: #ffffff;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 12px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.social-icons a:hover {
+  background-color: #3b82f6;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+/* Bottom Copyright Bar */
+.footer-bottom {
+  max-width: 1200px;
+  margin: 60px auto 0 auto;
+  padding: 20px 20px 0 20px;
+  border-top: 1px solid #1f2937;
+  text-align: center;
+  font-size: 13px;
+}
+/* Responsive Layout for Tablets and Mobile */
+        @media (max-width: 360px) {
+          .footer-container {
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .footer-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+          }
+
+          .social-icons {
+            justify-content: center;
+          }
+        }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo-area">
+        <a href="index.html">
+          <img src="Logo.png" alt="School Logo" class="logo-img">
+        </a>
+      </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="history-hero">
+    <div class="hero-overlay">
+      <h1>Our Legacy & History</h1>
+      <p>Decades of academic excellence, character building, and community leadership.</p>
+    </div>
+  </section>
+
+  <main class="history-section" id="history">
+    <div class="container">
+      
+      <div class="intro-text">
+        <h2>A Journey of Excellence</h2>
+        <p>Founded with a vision to nurture future leaders, our institution has grown from a small community school into a premier center for academic and holistic development. Explore the milestones that shaped who we are today.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2003</div>
+          <div class="timeline-content">
+            <h3>The Foundation</h3>
+            <p>Our school opened its doors for the very first time with just 50 students and 5 dedicated faculty members. The original stone building still stands today as a symbol of our humble beginnings.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2012</div>
+          <div class="timeline-content">
+            <h3>Expanding Horizons</h3>
+            <p>With a rapidly growing student body, the campus expanded to include the East Wing, introducing state-of-the-art science laboratories and a dedicated arts pavilion.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2024</div>
+          <div class="timeline-content">
+            <h3>Going Digital</h3>
+            <p>Embracing the new millennium, the School integrated modern School-wide technology networks, Websites.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2026</div>
+          <div class="timeline-content">
+            <h3>Looking Forward</h3>
+            <p>Celebrating over 21 Years of service, we continue to innovate with sustainable green energy campus initiatives and expanded global exchange partnerships.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+  <footer class="site-footer">
+<div class="footer-container">
+  <div class="footer-column about">
+    <h3 class="footer-logo">Ammega<span>Model School</span></h3>
+    <p>Building modern digital experiences with a focus on clean design, elegant code, and exceptional user experience
+  </div>
+  <div class="footer-column links">
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="About.html">About Us</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="coming-soon.html">Contact Us</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="curriculum.html">Curriculum</a></li>
+      <li><a href="tuition and fee.html">Tuition and fees</a></li>
+    </ul>
+  </div>
+  <div class="footer-column links">
+    <h4>Resources</h4>
+    <ul>
+      <li><a href="faq.html">FAQs</a></li>
+      <li><a href="coming-soon.html">How to apply</a></li>
+      <li><a href="coming-soon.html">Admissions</a></li>
+      <li><a href="coming-soon.html">E-Learning</a></li>
+    </ul>
+  </div>
+  <div class="footer-column social">
+    <h4>Connect With Us</h4>
+    <p>Stay updated with our latest news and updates.</p>
+    <div class="social-icons">
+      <a href="coming-soon.html" aria-label="Twitter">TW</a>
+      <a href="coming-soon.html" aria-label="LinkedIn">LN</a>
+      <a href="#" aria-label="www.+2348064536814.Whatsapp.com">WA</a>
+      <a href="www.Ammega-Model-School.Facebook.com" aria-label="Facebook">FB</a>
+    </div>
+  </div>
+</div>
+  <footer class="history-footer">
+    <p>&copy; 2026 Ammega Model School. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

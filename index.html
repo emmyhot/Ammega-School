@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ammega Model School</title>
+    <style>
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;cd
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            overflow-x: hidden;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 6%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Placeholder for School Logo */
+        .logo-placeholder {
+            width: 60px;
+            height: 60px;
+            background-color: #a81c1c; /* Deep Red from original logo */
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 11px;
+            text-align: center;
+            border: 2px solid #a81c1c;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            color: #a81c1c;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-weight: 600;
+            font-size: 0.98rem;
+            transition: color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        /* Accent color for active/home link */
+        nav ul li a.active, nav ul li a:hover {
+            color: #f0a500; /* Warm Gold accent */
+        }
+
+        /* Dropdown styling for features like Admissions */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #ffffff;
+            box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+            list-style: none;
+            min-width: 210px;
+            padding: 10px 0;
+            border-top: 3px solid #f0a500;
+            border-radius: 0 0 10px 10px;
+            z-index: 10;
+        }
+
+        .dropdown-menu li a {
+            padding: 12px 20px;
+            display: block;
+            font-weight: 500;
+            color: #1a1e43;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #fff6df;
+            color: #a81c1c;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background-color: #431a1a; /* Deep Blue from your layout */
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 10%;
+            min-height: 550px;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-text .sub-tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+            color: #e0e0e0;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-text .moral-tagline {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .para{
+            color:orange;
+            font-style:oblique;
+            font-weight: lighter;
+            font-size: x-large;
+            font-family: "Brush Script MT", cursive;
+            font-size: 40px
+            
+        }
+
+        .bests{
+            font-family: 'Courier New', Courier, monospace;
+            font-size: large;
+            color: black;
+            font-size: large;
+        }
+
+        .best{
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-weight: 700;
+            color: #a81c1c;
+            font-size: xx-large;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: #f0a500;
+            color: #1a1e43;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            background-color: #ffe066;
+        }
+
+        .hero-image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Clean placeholder card structure for the student image */
+        .hero-image-placeholder {
+            width: 100%;
+            max-width: 500px;
+            height: 350px;
+            background: linear-gradient(135deg, #475569, #334155);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 4px solid #ffffff;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            color: #f8fafc;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .image {
+            align-self: center;
+            align-items: center;
+            align-content: center;
+        }
+
+        /* --- Features Overview Section --- */
+        .features-section {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 10%;
+            text-align: center;
+            background-color: #f8fafc;
+        }
+
+        .features-section h2 {
+            font-size: 2.5rem;
+            color: #1a1e43;
+            margin-bottom: 40px;
+        }
+
+        .Ammega-section {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 10%;
+            text-align: center;
+            background-color: white;
+        }
+
+         .Ammega-section h2 {
+            font-size: 2.5rem;
+            color: #1a1e43;
+            margin-bottom: 40px;
+        }
+
+        .new {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 10%;
+            text-align:left;
+            background-color:#431a1a;
+        }
+
+        .new h2 {
+            font-size: 2.5rem;
+            color:white;
+            margin-bottom: 40px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            align-content: center;
+        }
+
+        .row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card {
+            position:relative;
+            min-width: 160px;
+            height: 240px;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+            padding: 18px;
+        }
+
+        .card:hover {
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+
+
+        .card-no {
+            padding-bottom: 35px;
+            font-weight: 700px;
+        }
+
+
+        .feature-cards {
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            background-color: seashell;
+        }
+
+        .feature-cards:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-cards2 {
+            background-color:lavender;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .Our-schools {
+            padding: 60px 10%;
+            text-align: center;
+            background-color:seashell;
+        }
+
+        .Our-schools h3 {
+        font-size: 2.5rem;
+        color: #1a1e43;
+        margin-bottom: 40px;
+        }
+
+        .Our-schools .grid-container {
+            justify-items: center;
+        }
+
+        .Our-schools .image-class {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: auto;
+        }
+
+        .Our-schools .school-photo-card {
+            padding: 0;
+            border-radius: 0;
+            box-shadow: none;
+            border: none;
+            background: transparent;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .Our-schools .image-class img {
+            width: min(100%, 560px);
+            height: auto;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+            transition: transform 0.3s ease;
+            margin: 0 auto;
+        }
+
+        .Our-schools .image-class:hover img {
+            transform: scale(1.05);
+        }
+
+        .feature {
+            background-color: wheat;
+        }
+
+        .feature-cards2:hover {
+            transform: translative(-5px);
+        }
+
+        .feature-cards h3 {
+            color: #a81c1c;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .feature-cards p {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+
+        .gallery-section {
+            background: linear-gradient(180deg, #fffdfb 0%, #f8f5f0 100%);
+        }
+
+        .gallery-section .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 25px;
+        }
+
+        .gallery-section .gallery-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.10);
+            border: 1px solid rgba(168, 28, 28, 0.10);
+            overflow: hidden;
+        }
+
+        .gallery-section .gallery-card .gallery-media {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .gallery-section .gallery-card video.gallery-media {
+            background: #111827;
+        }
+
+        .gallery-section .gallery-card:hover .gallery-media {
+            transform: scale(1.08);
+        }
+
+        .gallery-section .gallery-card .card-no {
+            display: inline-block;
+            padding: 0 0 12px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #a81c1c;
+        }
+
+        .What-say {
+            font-size: large;
+        }
+
+        .school-highlights,
+        .admissions-steps,
+        .campus-life,
+        .contact-section {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 70px 10%;
+        }
+
+        .school-highlights {
+            background: #fff;
+        }
+
+        .admissions-steps {
+            background: #431a1a;
+        }
+
+        .campus-life {
+            background: #f8fafc;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title h2 {
+            color: #a81c1c;
+            font-size: 2.5rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .admissions-steps .section-title h2,
+        .admissions-steps .section-title p {
+            color: #fff;
+        }
+
+        .stats-grid,
+        .steps-grid,
+        .campus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .stat-card,
+        .step-card,
+        .campus-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(168, 28, 28, 0.10);
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 2rem;
+            color: #a81c1c;
+            margin-bottom: 8px;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .step-card span {
+            display: inline-block;
+            background: #f0a500;
+            color: #1a1e43;
+            border-radius: 999px;
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .step-card h3,
+        .campus-card h3 {
+            margin-bottom: 10px;
+            color: #a81c1c;
+        }
+
+        .admissions-steps .step-card h3,
+        .admissions-steps .step-card p {
+            color: #fff;
+        }
+
+        .campus-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        .contact-section .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .contact-section .section-title h2 {
+            color: #a81c1c;
+            font-size: 2.5rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .contact-section .section-title p {
+            color: #475569;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .contact-info,
+        .contact-form {
+            background: #fff;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(168, 28, 28, 0.12);
+        }
+
+        .contact-info .badge {
+            background: #a81c1c;
+            color: #fff;
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .contact-info .badge h3 {
+            margin-bottom: 4px;
+        }
+
+        .contact-row {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            background: #fff8ef;
+            padding: 14px;
+            border-radius: 12px;
+        }
+
+        .contact-icon {
+            min-width: 42px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: rgba(168, 28, 28, 0.12);
+            color: #a81c1c;
+            font-weight: 700;
+        }
+
+        .contact-row strong {
+            display: block;
+            color: #a81c1c;
+            margin-bottom: 3px;
+        }
+
+        .contact-form h3 {
+            color: #a81c1c;
+            margin-bottom: 18px;
+            font-size: 1.4rem;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            color: #a81c1c;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            border-radius: 10px;
+            border: 2px solid rgba(168, 28, 28, 0.35);
+            outline: none;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #f0a500;
+            box-shadow: 0 0 0 3px rgba(240, 165, 0, 0.16);
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+            border: none;
+            background: #a81c1c;
+            color: #fff;
+            cursor: pointer;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: 0.25s ease;
+        }
+
+        .contact-form button:hover {
+            background: #6b0b17;
+            transform: translateY(-1px);
+        }
+
+        @media (max-device-width: 1024px) {
+        .image-class {
+        cursor: pointer;
+    }
+}
+        
+
+        /* Responsive Breakpoints */
+        @media (max-width: 968px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 5%;
+            }
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+            .hero-image-placeholder {
+                height: 280px;
+            }
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .Esther-Okafor {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .Esther-Okafor>a {
+            /* text-decoration: none; */
+            color: rgb(139, 131, 131);
+            padding: 7px;
+            text-shadow: #1a1e43;
+        }
+
+        .Esther-Okafor:hover >a {
+            transform: transitive(-5px)
+        }
+
+        /* Base Footer Styles */
+        .site-footer {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color:white;
+            color: #9ca3af; /* Light gray text */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 60px 0 20px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 20px;
+          display: grid;
+          grid-template-columns: 2fr 1fr 1fr 1.5fr;
+          gap: 40px;
+        }
+
+        /* Typography & Headings */
+        .footer-column h4 {
+          color: #ffffff;
+          font-size: 16px;
+          font-weight: 600;
+          margin-bottom: 20px;
+          position: relative;
+        }
+
+        .footer-logo {
+          color: #431a1a;
+          font-size: 22px;
+          font-weight: 700;
+          margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+          color: #3b82f6; /* Vibrant blue accent */
+        }
+
+        /* Links formatting */
+        .footer-column ul {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+        }
+
+        .footer-column ul li {
+          margin-bottom: 12px;
+        }
+
+        .footer-column a {
+          color: #9ca3af;
+          text-decoration: none;
+          transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+          color: #3b82f6;
+        }
+
+        /* Social Icons Placeholder */
+        .social-icons {
+          display: flex;
+          gap: 12px;
+          margin-top: 15px;
+        }
+
+        .social-icons a {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 36px;
+          height: 36px;
+          background-color: #1f2937;
+          color: #ffffff;
+          border-radius: 50%;
+          font-weight: bold;
+          font-size: 12px;
+          transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .social-icons a:hover {
+          background-color: #3b82f6;
+          color: #ffffff;
+          transform: translateY(-3px);
+        }
+
+        /* Bottom Copyright Bar */
+        .footer-bottom {
+          max-width: 1200px;
+          margin: 60px auto 0 auto;
+          padding: 20px 20px 0 20px;
+          border-top: 1px solid #1f2937;
+          text-align: center;
+          font-size: 13px;
+        }
+    
+
+        /* Responsive Layout for Tablets and Mobile */
+        @media (max-width: 360px) {
+          .footer-container {
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .footer-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+          }
+
+          .social-icons {
+            justify-content: center;
+          }
+        }
+    </style>
+    
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-placeholder">
+                <a href="index.html">
+                <img src="Logo.png" height="70px" weight="50px">
+                </a>
+            </div>
+            <div class="logo-text">AMMEGA MODEL SCHOOL</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">About Us ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="History.html">History</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Admissions ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="coming-soon.html">How to Apply</a></li>
+                        <li><a href="Tuition and fee.html">Tuition & Fees</a></li>
+                        <li><a href="Curriculum.html">Curriculum</a></li>
+                    </ul>
+                </li>
+                <li><a href="coming-soon.html">E-Learning</a></li>
+                <li><a href="coming-soon.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <p class="sub-tagline">Raising Kids with a</p>
+            <h1>Global Perspective</h1>
+            <p class="moral-tagline">with sound academic and moral excellence</p>
+            <a href="coming-soon.html" class="cta-btn">Explore Admissions</a>
+        </div>
+        <div class="hero-image-container">
+                <img src="main.png" style="font-weight: 600; margin-bottom: 10px" height="700px" weight="800px">
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-section">
+        <div class="hero-image-container"><video src="lab.mp4" controls="autoplay" style="font-weight: 600; margin-bottom: 10px;" weight="400px" height="400px">
+        </div>
+        </section>
+
+        <section class="feature-section">
+            <div>
+                <p class="para">Who we are</p>
+                <p class="best">The best learning</p>
+                <p class="best">experience</p>
+                <br>
+                <p class="bests">Ammega Model School was established in 2006 by the a pioneer, Mr.Ocheche.
+            </br> 
+                    The schools boasts of an enabling and amazing learning environment, with facilities for intellectuals, 
+                    academic, spiritual, 
+                    moral and physical development of a child.
+        </br> 
+                    We are poised to producing disciplined students who are the future leaders of Tomorrow.</p>
+                    <br>
+                    <br>
+                    <br>
+            </div>
+        </section>
+
+        <section class="Our-schools">
+            <h3>Our School</h3>
+            <div class="grid-container">
+                <div class="image-class">
+                    <div class="school-photo-card">
+                        <img decoding="async" src="main.png" title="Creche Image" alt="Creche Image" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="Ammega-section">
+            <h3 class="para">Why choose Us.</h3>
+            <h2>Why Choose Ammega.</h2>
+                <p>Ammega offers the best teaching and fundamentals needed by all children/students</p>
+                <p>We offer the best learning environment 4</p>
+            </div>
+        </section>
+        
+    </section>
+
+    <section class="features-section">
+        <h2>Our Core Portals</h2>
+        <div class="grid-container">
+            <div class="feature-cards">
+                <h3>E-Learning Hub</h3>
+                <p>Access online lectures, digital textbooks, assignments, and grades dynamically from anywhere in the world.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Global Admissions</h3>
+                <p>Seamlessly complete applications, upload documentation, and track your registration process completely online.</p>
+            </div>
+            <div class="feature-cards">
+                <h3>Moral Excellence</h3>
+                <p>Integrated programs dedicated to character building, community leadership, and modern ethics.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Our Vision</h3>
+                <p>That learners will be saturated with knowledge(academically, morally and spiritually) for the benefit of themselves, parents and the society at large to the glory of God Almighty.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="school-highlights">
+        <div class="section-title">
+            <h2>School Highlights</h2>
+            <p>Everything a strong school community needs to feel connected, secure, and future-ready.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <strong>1,200+</strong>
+                <p>Students learning in a supportive and disciplined environment.</p>
+            </div>
+            <div class="stat-card">
+                <strong>65+</strong>
+                <p>Qualified teachers committed to excellence and character building.</p>
+            </div>
+            <div class="stat-card">
+                <strong>32</strong>
+                <p>Active classrooms and subject labs for hands-on learning.</p>
+            </div>
+            <div class="stat-card">
+                <strong>14</strong>
+                <p>Student clubs, leadership groups, and extracurricular platforms.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="admissions-steps">
+        <div class="section-title">
+            <h2>Admissions Process</h2>
+            <p>Starting your child’s journey with us is simple, clear, and guided at every step.</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <span>01</span>
+                <h3>Make an Enquiry</h3>
+                <p>Reach out through phone, email, or the school contact form.</p>
+            </div>
+            <div class="step-card">
+                <span>02</span>
+                <h3>Schedule a Visit</h3>
+                <p>Book a school tour to meet the team and explore the learning environment.</p>
+            </div>
+            <div class="step-card">
+                <span>03</span>
+                <h3>Complete Registration</h3>
+                <p>Submit the required forms, documents, and entry information.</p>
+            </div>
+            <div class="step-card">
+                <span>04</span>
+                <h3>Join the Community</h3>
+                <p>Welcome to a school culture built on values, discipline, and growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="campus-life">
+        <div class="section-title">
+            <h2>Campus Life</h2>
+            <p>Students grow through academics, leadership, creativity, and purposeful co-curricular activities.</p>
+        </div>
+
+        <div class="campus-grid">
+            <div class="campus-card">
+                <img src="computer-lab.png" alt="Computer Lab">
+                <h3>Digital Learning</h3>
+                <p>Technology-supported lessons and modern classroom experience.</p>
+            </div>
+            <div class="campus-card">
+                <img src="main.png" alt="School Learning Environment">
+                <h3>Creative Education</h3>
+                <p>Lessons designed to encourage curiosity, confidence, and critical thinking.</p>
+            </div>
+            <div class="campus-card">
+                <img src="Students.png" alt="Students">
+                <h3>Student Development</h3>
+                <p>Leadership clubs, mentoring, and values-based programs that shape excellence.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>We’d love to hear from you about admissions, school visits, and general enquiries.</p>
+        </div>
+
+        <div class="contact-layout">
+            <div class="contact-info">
+                <div class="badge">
+                    <h3>Ammega Model School</h3>
+                    <p>Meaningful learning, strong values, and open communication.</p>
+                </div>
+
+                <div class="contact-row">
+                    <div class="contact-icon">☎</div>
+                    <div>
+                        <strong>Phone</strong>
+                        <span>+234 800 000 0000</span>
+                    </div>
+                </div>
+
+                <div class="contact-row">
+                    <div class="contact-icon">✉</div>
+                    <div>
+                        <strong>Email</strong>
+                        <span>info@ammegamodelschool.edu</span>
+                    </div>
+                </div>
+
+                <div class="contact-row">
+                    <div class="contact-icon">⌂</div>
+                    <div>
+                        <strong>Address</strong>
+                        <span>Main Road, Your City, Nigeria</span>
+                    </div>
+                </div>
+
+                <div class="contact-row">
+                    <div class="contact-icon">⏰</div>
+                    <div>
+                        <strong>Office Hours</strong>
+                        <span>Mon - Fri: 8:00 AM - 3:30 PM</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Send a Message</h3>
+                <form action="#" method="POST">
+                    <label for="home-name">Full Name</label>
+                    <input type="text" id="home-name" name="name" placeholder="Enter your full name" required>
+
+                    <label for="home-email">Email Address</label>
+                    <input type="email" id="home-email" name="email" placeholder="you@example.com" required>
+
+                    <label for="home-subject">Subject</label>
+                    <input type="text" id="home-subject" name="subject" placeholder="Admissions / Visit / Enquiry" required>
+
+                    <label for="home-message">Message</label>
+                    <textarea id="home-message" name="message" placeholder="Write your message here..." required></textarea>
+
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature">
+        <br>
+    </section>
+
+    <section class="Ammega-section">
+        <h3 class="para">Testimonials</h3>
+        <h2>What parent say</h2>
+        <h4>Scroll Left and Right for more.</h4>
+                <br>
+                <br>
+                <h2><></h2>
+    
+       <div class="row">
+        <div class="card"><span class="card-no">Proactive School</span><p class="What-say">My child still at the age of 5 talks with courage.</p>
+         <p class="What-say"> Every words she say are said with wisdom</p>
+            <p class="What-say">Thank you Ammega.</p> 
+             <div class="Esther-Okafor">
+                <a href="#">Esther Okafor</a>
+                </div>
+                    <p>Parent</p>
+        </div>
+        <div class="card"><span class="card-no">The Best</span><p class="What-say">Since when I came into Ammega,</p>
+            <p class="What-say">I spoke with courage.</p>
+            <p class="What-say">I always knew that no Knowledge</p>
+            <p class="What-say">was not a waste since all my years in Ammega.</p>
+            <p class="What-say">Thank you Ammega.</p>
+            <div class="Esther-Okafor">
+                <a href="#">Emmanuel Okafor</a>
+            </div>
+            <p>Student</p>
+        </div>
+        <div class="card"><span class="card-no">Built on God</span><p class="What-say">Ammega trains Students in a way acceptable by God.</p>
+            <p class="What-say">We do prayers(monthly),</p>
+            <p class="What-say">fasting and other spiritual activities.</p>
+            <p class="What-say">Thank you Ammega.</p>
+            <div class="Esther-Okafor">
+                <a href="#">Grace Ehi Eje</a>
+            </div>
+            <p>Student</p>
+        </div>
+        <div class="card"><span class="card-no">Excellent Teaching</span><p class="What-say">Our daughter has grown in confidence and discipline since joining Ammega.</p>
+            <p class="What-say">The teachers are patient, caring and committed to excellence.</p>
+            <div class="Esther-Okafor">
+                <a href="#">Mrs. Adaeze Eze</a>
+            </div>
+            <p>Parent</p>
+        </div>
+        <div class="card"><span class="card-no">Character First</span><p class="What-say">Ammega does not only teach academics but also builds good character.</p>
+            <p class="What-say">My son now speaks respectfully and shows leadership in class.</p>
+            <div class="Esther-Okafor">
+                <a href="#">Mr. Joseph Ibe</a>
+            </div>
+            <p>Parent</p>
+        </div>
+        <div class="card"><span class="card-no">Strong Values</span><p class="What-say">The moral and spiritual training here has shaped my child for the better.</p>
+            <p class="What-say">I am proud to see how grounded and focused she is.</p>
+            <div class="Esther-Okafor">
+                <a href="#">Mrs. Chinyere Ogbu</a>
+            </div>
+            <p>Parent</p>
+        </div>
+        <div class="card"><span class="card-no">Amazing Learning</span><p class="What-say">The teachers explain lessons clearly and make learning fun.</p>
+            <p class="What-say">I enjoy every class because I always understand and participate.</p>
+            <div class="Esther-Okafor">
+                <a href="#">Sarah Adebayo</a>
+            </div>
+            <p>Student</p>
+        </div>
+        <div class="card"><span class="card-no">School Spirit</span><p class="What-say">Ammega has helped me become brave, kind and more disciplined.</p>
+            <p class="What-say">The daily activities and lessons make me feel proud of my school.</p>
+            <div class="Esther-Okafor">
+                <a href="#">David Musa</a>
+            </div>
+            <p>Student</p>
+        </div>
+        <div class="card"><span class="card-no">Proudly Ammega</span><p class="What-say">I love the environment and the way my teachers support us every day.</p>
+            <p class="What-say">I feel challenged to do my best and grow to be a better person.</p>
+            <div class="Esther-Okafor">
+                <a href="#">Faith Nwosu</a>
+            </div>
+            <p>Student</p>
+        </div>
+    </div>   
+</section>
+
+    <section class="Ammega-section gallery-section">
+        <h3 class="para"> Gallery</h3>
+        <h2>Our activities</h2>
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <span class="card-no">Lab Experiment</span>
+                <video class="gallery-media" src="lab.mp4" controls></video>
+            </div>
+            <div class="gallery-card">
+                <span class="card-no">Drama Day</span>
+                <video class="gallery-media" src="school.mp4" controls></video>
+            </div>
+            <div class="gallery-card">
+                <span class="card-no">Computer Lab</span>
+                <img class="gallery-media" src="computer-lab.png" alt="Computer Lab">
+            </div>
+            <div class="gallery-card">
+                <span class="card-no">Creative Learning</span>
+                <img class="gallery-media" src="./file_000000003d3471f4bb1115e39e4b5c6b.png" alt="Creative Learning">
+            </div>
+            <div class="gallery-card">
+                <span class="card-no">School Activity</span>
+                <img class="gallery-media" src="./Ammega 5.png" alt="School Activity">
+            </div>
+            <div class="gallery-card">
+                <span class="card-no">Campus Life</span>
+                <img class="gallery-media" src="./Ammega 4.png" alt="Campus Life">
+            </div>
+            <div class="gallery-card">
+                <span class="card-no">Learning Space</span>
+                <img class="gallery-media" src="./Ammega 3.png" alt="Learning Space">
+            </div>
+            <div class="gallery-card">
+                <span class="card-no">Academic Moment</span>
+                <img class="gallery-media" src="./Ammega 2.png" alt="Academic Moment">
+            </div>
+            <div class="gallery-card">
+                <span class="card-no">Classroom Engagement</span>
+                <img class="gallery-media" src="./Ammega 1.png" alt="Classroom Engagement">
+            </div>
+            <div class="gallery-card">
+                <span class="card-no">School Memory</span>
+                <img class="gallery-media" src="Screenshot_2026-06-24-17-35-38-759_com.facebook.katana.jpg" alt="School Memory">
+            </div>
+        </div>
+    </section>
+
+    <section class="new">
+        <h2>follow us on facebook</h2>
+        <a href="#" class="cta-btn">Click Here</a>
+    </section>
+
+    <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-column about">
+      <h3 class="footer-logo">Ammega<span>Model School</span></h3>
+      <p>Building modern digital experiences with a focus on clean design, elegant code, and exceptional user experience.</p>
+    </div>
+
+    <div class="footer-column links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="About.html">About Us</a></li>
+        <li><a href="coming-soon.html">Contact Us</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="curriculum.html">Curriculum</a></li>
+        <li><a href="tuition and fee.html">Tuition and fees</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column links">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="faq.html">FAQs</a></li>
+        <li><a href="coming-soon.html">How to apply</a></li>
+        <li><a href="coming-soon.html">Admissions</a></li>
+        <li><a href="coming-soon.html">E-Learning</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column social">
+      <h4>Connect With Us</h4>
+      <p>Stay updated with our latest news and updates.</p>
+      <div class="social-icons">
+        <a href="coming-soon.html" aria-label="Twitter">TW</a>
+        <a href="coming-soon.html" aria-label="LinkedIn">LN</a>
+        <a href="#" aria-label="www.+2348064536814.Whatsapp.com">WA</a>
+        <a href="www.Ammega-Model-School.Facebook.com" aria-label="Facebook">FB</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 AmmegaModelSchool. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
