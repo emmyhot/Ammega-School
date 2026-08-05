@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awesome About Section</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style> /* --- Design Tokens & Variables --- */
+:root {
+    --color-maroon: #800020;       /* Deep, sophisticated maroon */
+    --color-maroon-dark: #4a0012;  /* Darker tone for depth */
+    --color-red: #e63946;          /* Vibrant, punchy red */
+    --color-bg: #fafafa;           /* Off-white clean Google background */
+    --color-card-bg: #ffffff;      /* Pure white for elevation */
+    --text-main: #1f1f1f;          /* Dark charcoal for premium readability */
+    --text-muted: #5f6368;        /* Google-standard muted grey */
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+    --shadow-hover: 0 20px 25px -5px rgba(128, 0, 32, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* --- Base Resets --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+ /* Accent color for active/home link */
+ nav ul li a.active, nav ul li a:hover {
+     color: #f0a500; /* Warm Gold accent */
+ }
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+/* Placeholder for School Logo */
+.logo-placeholder {
+    width: 60px;
+    height: 60px;
+    background-color: #a81c1c; /* Deep Red from original logo */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 11px;
+    text-align: center;
+    border: 2px solid #a81c1c;
+}
+.logo-text {
+    font-weight: 700;
+    color: #a81c1c;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* --- About Section Styling --- */
+.about-section {
+    position: relative;
+    padding: 120px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+.container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* --- Google-like Ambient Background Blobs --- */
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.06;
+    z-index: 1;
+}
+.blob-maroon {
+    width: 500px;
+    height: 500px;
+    background-color: var(--color-maroon);
+    top: -10%;
+    left: -10%;
+}
+.blob-red {
+    width: 400px;
+    height: 400px;
+    background-color: var(--color-red);
+    bottom: 5%;
+    right: -5%;
+}
+
+/* --- Layout Grid --- */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+}
+
+/* --- Left Column: Layout & Elements --- */
+.about-visuals {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+.main-box {
+    background: linear-gradient(135deg, var(--color-maroon-dark), var(--color-maroon));
+    color: #ffffff;
+    padding: 60px 48px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+.main-box ::selection {
+    background: var(--color-red);
+    color: white;
+}
+.main-box .tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+}
+.main-box h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+.accent-bar {
+    width: 60px;
+    height: 4px;
+    background-color: var(--color-red);
+    border-radius: 2px;
+}
+.experience-badge {
+    position: absolute;
+    bottom: -30px;
+    right: 30px;
+    background: var(--color-card-bg);
+    padding: 24px 32px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-hover);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+.experience-badge .number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-red);
+}
+.experience-badge .text {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+/* --- Right Column: Text Content --- */
+.about-content {
+    display: flex;
+    flex-direction: column;
+}
+.section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--color-maroon);
+    margin-bottom: 16px;
+}
+.lead-text {
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text-main);
+    margin-bottom: 20px;
+}
+.body-text {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+/* --- Material Elevation Feature Cards --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 48px;
+}
+.feature-card {
+    background: var(--color-card-bg);
+    padding: 32px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(128, 0, 32, 0.1);
+}
+.icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+.icon-maroon {
+    background-color: rgba(128, 0, 32, 0.08);
+    color: var(--color-maroon);
+}
+.icon-red {
+    background-color: rgba(230, 57, 70, 0.08);
+    color: var(--color-red);
+}
+.feature-card h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+.feature-card p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* --- High-end Interaction Buttons --- */
+.cta-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+.btn-primary {
+    background-color: var(--color-maroon);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 4px 14px rgba(128, 0, 32, 0.2);
+    transition: var(--transition);
+}
+.btn-primary:hover {
+    background-color: var(--color-red);
+    box-shadow: 0 6px 20px rgba(230, 57, 70, 0.3);
+    transform: translateY(-2px);
+}
+.btn-secondary {
+    color: var(--color-maroon);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+.btn-secondary:hover {
+    color: var(--color-red);
+    letter-spacing: 0.5px;
+}
+
+/* --- Responsive Adaptability --- */
+@media (max-width: 992px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+    .about-section {
+        padding: 80px 20px;
+    }
+    .experience-badge {
+        bottom: -20px;
+        right: 20px;
+    }
+}
+
+@media (max-width: 576px){}
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    .main-box {
+        padding: 40px 24px;
+    }
+    .main-box h2 {
+        font-size: 1.85rem;
+    }
+    .cta-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .btn-primary {
+        width: 100%;
+        text-align: center;
+    }
+    /* Responsive Layout for Tablets and Mobile */
+        @media (max-width: 360px) {
+          .footer-container {
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .footer-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+          }
+
+          .social-icons {
+            justify-content: center;
+          }
+        }
+
+    nav ul li a.active, nav ul li a:hover {
+        color: #f0a500; /* Warm Gold accent */
+    }
+     /* Base Footer Styles */
+    .site-footer {
+        background-color:white;
+        color: #9ca3af; /* Light gray text */
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 60px 0 20px 0;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+    }
+    /* Typography & Headings */
+    .footer-column h4 {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .footer-logo {
+      color: #431a1a;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    .footer-logo span {
+      color: #3b82f6; /* Vibrant blue accent */
+    }
+    /* Links formatting */
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-column ul li {
+      margin-bottom: 12px;
+    }
+    .footer-column a {
+      color: #9ca3af;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .footer-column a:hover {
+      color: #3b82f6;
+    }
+    /* Social Icons Placeholder */
+    .social-icons {
+      display: flex;
+      gap: 12px;
+      margin-top: 15px;
+    }
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background-color: #1f2937;
+      color: #ffffff;
+      border-radius: 50%;
+      font-weight: bold;
+      font-size: 12px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    .social-icons a:hover {
+      background-color: #3b82f6;
+      color: #ffffff;
+      transform: translateY(-3px);
+    }
+    /* Bottom Copyright Bar */
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 60px auto 0 auto;
+      padding: 20px 20px 0 20px;
+      border-top: 1px solid #1f2937;
+      text-align: center;
+      font-size: 13px;
+    }
+</style>
+</head>
+<body>
+
+    <div class="logo-container">
+        <div class="logo-placeholder">
+            <a href="index.html">
+            <img src="Logo.png" height="70px" weight="50px">
+            </a>
+        </div>
+        <div class="logo-text">AMMEGA MODEL SCHOOL</div>
+    </div>
+</br>
+</br>
+</br>
+        <div class="container">
+            <div class="about-grid">
+                
+                <div class="about-visuals">
+                    <div class="main-box">
+                        <span class="tag">Who We Are</span>
+                        <h2>Engineering digital experiences with passion.</h2>
+                        <div class="accent-bar"></div>
+                    </div>
+                    <div class="experience-badge">
+                        <span class="number">21+</span>
+                        <span class="text">Years of Innovation</span>
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <h1 class="section-title">About Our Mission</h1>
+                    <p class="lead-text">
+                        We build ecosystems that bridge complexity and simplicity. Inspired by minimalistic, hyper-functional design, we push boundaries to deliver peak performance.
+                    </p>
+                    <p class="body-text">
+                        Our philosophy centers on utility and striking aesthetics. By leveraging deep maroon tones for grounded elegance and vibrant red for energy, we create experiences that don't just work beautifully—they leave a lasting impression.
+                    </p>
+
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="icon-wrapper icon-maroon">
+                                🧑‍🏫
+                            </div>
+                            <h3>Teachers </h3>
+                            <p>Ammega Model Schools has well equipped Teachers, Who are well trained and educated.</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="icon-wrapper icon-red">
+                                👨🏽‍🎓
+                            </div>
+                            <h3>Students</h3>
+                            <p>Ammega Model School has well educated, punctual and respective pupils, With high degree of knowledge and creativity.</p>
+                        </div>
+                   
+                        <div class="feature-card">
+                            <div class="icon-wrapper icon-red">
+                                🏫
+                            </div>
+                            <h3>Environment</h3>
+                            <p>Ammega Model School has well arranged and clean environment, good and affordable for learning.
+                        </div>
+                    
+                        <div class="feature-card">
+                            <div class="icon-wrapper icon-red">
+                                📕
+                            </div>
+                            <h3>Books</h3>
+                            <p>Ammega Model School sells and makes their books at a very cheap and affordable price.</p>
+                        </div>
+                    
+                        <div class="feature-card">
+                            <div class="icon-wrapper icon-red">
+                                🧪🧫
+                            </div>
+                            <h3>Laboratory</h3>
+                            <p>Ammega Model Schools has a good laboratory well equipped for learning about the physical,chemical,biographical and also the agricultural aspects of life.</p>                            
+                        </div>
+                </div>
+            </div>
+        </div>
+
+   <footer class="site-footer">
+<div class="footer-container">
+  <div class="footer-column about">
+    <h3 class="footer-logo">Ammega<span>Model School</span></h3>
+    <p>Building modern digital experiences with a focus on clean design, elegant code, and exceptional user experience.</p>
+  </div>
+  <div class="footer-column links">
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="About.html">About Us</a></li>
+      <li><a href="coming-soon.html">Contact Us</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="curriculum.html">Curriculum</a></li>
+      <li><a href="tuition and fee.html">Tuition and fees</a></li>
+    </ul>
+  </div>
+  <div class="footer-column links">
+    <h4>Resources</h4>
+    <ul>
+      <li><a href="#faq">FAQs</a></li>
+      <li><a href="coming-soon.html">How to apply</a></li>
+      <li><a href="coming-soon.html">Admissions</a></li>
+      <li><a href="coming-soon.html">E-Learning</a></li>
+      <li><a href="index.html">Home</a></li>
+    </ul>
+  </div>
+  <div class="footer-column social">
+    <h4>Connect With Us</h4>
+    <p>Stay updated with our latest news and updates.</p>
+    <div class="social-icons">
+      <a href="coming-soon.html" aria-label="Twitter">TW</a>
+      <a href="coming-soon.html" aria-label="LinkedIn">LN</a>
+      <a href="#" aria-label="www.+2348064536814.Whatsapp.com">WA</a>
+      <a href="www.Ammega-Model-School.Facebook.com" aria-label="Facebook">FB</a>
+    </div>
+  </div>
+</div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 AmmegaModelSchool. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
