@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuition & Fees | Institutional Academy</title>
+  <style>
+    /* Styling System Configurations */
+:root {
+  --maroon-primary: #800020;  /* Traditional deep maroon primary */
+  --maroon-dark: #4a0012;     /* Shadow accent tone */
+  --maroon-light: #f7eff1;    /* Extremely soft tinted gray/maroon background */
+  --white: #ffffff;
+  --text-main: #1f2937;       /* Dark slate for readable body font */
+  --text-muted: #4b5563;      /* Mid-gray for descriptions */
+  --border-light: #e5e7eb;    /* Subtle dividers separating tabular rows */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  background-color: #fafafa;
+  line-height: 1.6;
+}
+
+/* Crisp White Sticky Navbar Layout */
+.navbar {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+}
+
+/* Safe Logo Frame Space */
+.logo-area {
+  display: flex;
+  align-items: center;
+}
+
+.school-logo {
+  max-height: 55px;
+  width: auto;
+  display: block;
+}
+
+/* Navigation Links Style */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 28px;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.nav-item:hover, 
+.nav-item.active {
+  color: var(--maroon-primary);
+}
+
+/* Institutional Maroon Hero Banner */
+.fee-hero {
+  background-color: var(--maroon-dark);
+  background-image: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon-primary) 100%);
+  color: var(--white);
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.fee-hero h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.fee-hero p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Main Two-Column Dynamic Grid Layout */
+.fee-container {
+  max-width: 1200px;
+  margin: 48px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 2.5fr 1fr;
+  gap: 40px;
+}
+
+/* Content Panel Headers */
+.fee-table-section h2 {
+  color: var(--maroon-primary);
+  font-size: 1.75rem;
+  margin-bottom: 6px;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+/* Financial Ledger Table Formatting */
+.tuition-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+}
+
+.tuition-table th {
+  background-color: var(--maroon-primary);
+  color: var(--white);
+  text-align: left;
+  padding: 16px 20px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.tuition-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.95rem;
+}
+
+/* Alternating Row Tint */
+.tuition-table tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+/* Highlighted Sum Total Row styling */
+.tuition-table tr.total-row {
+  background-color: var(--maroon-light);
+  font-weight: 700;
+  color: var(--maroon-dark);
+}
+
+.tuition-table tr.total-row td {
+  border-top: 2px solid var(--maroon-primary);
+  border-bottom: none;
+  font-size: 1.05rem;
+}
+
+/* Informational Info Card Sidebar */
+.info-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  padding: 28px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+}
+
+.info-card h3 {
+  color: var(--maroon-primary);
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+}
+
+.info-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.deadline-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.deadline-list li {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--border-light);
+  margin: 20px 0;
+}
+
+/* Maroon Primary Navigation Button */
+.btn-maroon {
+  display: block;
+  text-align: center;
+  background-color: var(--maroon-primary);
+  color: var(--white);
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease;
+}
+
+.btn-maroon:hover {
+  background-color: var(--maroon-dark);
+}
+
+/* Clean Base Site Footer */
+.fee-footer {
+  text-align: center;
+  padding: 32px 24px;
+  background-color: var(--white);
+  border-top: 1px solid var(--border-light);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 64px;
+}
+
+/* Responsive Scaling Breakpoint */
+@media (max-width: 850px) {
+  .fee-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .nav-links {
+    gap: 16px;
+  }
+}
+ /* Base Footer Styles */
+.site-footer {
+    background-color:white;
+    color: #9ca3af; /* Light gray text */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 60px 0 20px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 40px;
+}
+/* Typography & Headings */
+.footer-column h4 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  position: relative;
+}
+.footer-logo {
+  color: #431a1a;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+.footer-logo span {
+  color: #3b82f6; /* Vibrant blue accent */
+}
+/* Links formatting */
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-column ul li {
+  margin-bottom: 12px;
+}
+.footer-column a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.footer-column a:hover {
+  color: #3b82f6;
+}
+/* Social Icons Placeholder */
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: #1f2937;
+  color: #ffffff;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 12px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.social-icons a:hover {
+  background-color: #3b82f6;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+/* Bottom Copyright Bar */
+.footer-bottom {
+  max-width: 1200px;
+  margin: 60px auto 0 auto;
+  padding: 20px 20px 0 20px;
+  border-top: 1px solid #1f2937;
+  text-align: center;
+  font-size: 13px;
+}
+/* Responsive Layout for Tablets and Mobile */
+        @media (max-width: 360px) {
+          .footer-container {
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .footer-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+          }
+
+          .social-icons {
+            justify-content: center;
+          }
+        }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo-area">
+        <a href="index.html">
+          <img src="Logo.png" alt="School Logo" class="school-logo">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="fee-hero">
+    <div class="hero-content">
+      <h1>Tuition & Fees</h1>
+      <p>Investing in your future. Review our comprehensive breakdown of academic costs and available payment schedules for the 2026–2027 academic year.</p>
+    </div>
+  </section>
+
+  <main class="fee-container">
+    
+    <section class="fee-table-section">
+      <h2>2026 Academic Year Breakdown</h2>
+      <p class="section-subtitle">Standard undergraduate rates based on full-time enrollment (12-18 credits per semester).</p>
+      
+      <table class="tuition-table">
+        <thead>
+          <tr>
+            <th>Expense Category</th>
+            <th>Per Term</th>
+            <th>For more expenses</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+          <tr class="total-row">
+            <td>For Direction on Enquires call</td>
+            <td>Whatsapp</td>
+            <td>08032434035</td>
+            <td>or</td>
+            <td>08142082625</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <aside class="fee-sidebar">
+      <div class="info-card">
+        <h3>Payment Deadlines</h3>
+        <ul class="deadline-list">
+          <li><strong>Fall Semester:</strong> August 1, 2026</li>
+          <li><strong>Spring Semester:</strong> January 5, 2027</li>
+        </ul>
+        <hr class="divider">
+        <h3>Installment Plans</h3>
+        <p>The school offers a structured 3-month installment option per term to help distribute costs smoothly across the semester.</p>
+      </div>
+    </aside>
+
+  </main>
+          <footer class="site-footer">
+            <div class="footer-container">
+                <div class="footer-column about">
+                    <h3 class="footer-logo">Ammega<span>Model School</span></h3>
+                    <p>Building modern digital experiences with a focus on clean design, elegant code, and exceptional user experience.</p>
+                </div>
+        <div class="footer-column links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="About.html">About Us</a></li>
+                <li><a href="coming-soon.html">Contact Us</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="curriculum.html">Curriculum</a></li>
+                <li><a href="tuition and fee.html">Tuition and fees</a></li>
+            </ul>
+        </div>
+        <div class="footer-column links">
+            <h4>Resources</h4>
+            <ul>
+                <li><a href="faq.html">FAQs</a></li>
+                <li><a href="coming-soon.html">How to apply</a></li>
+                <li><a href="coming-soon.html">Admissions</a></li>
+                <li><a href="coming-soon.html">E-Learning</a></li>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </div>
+        <div class="footer-column social">
+            <h4>Connect With Us</h4>
+            <p>Stay updated with our latest news and updates.</p>
+        <div class="social-icons">
+            <a href="coming-soon.html" aria-label="Twitter">TW</a>
+            <a href="coming-soon.html" aria-label="LinkedIn">LN</a>
+            <a href="#" aria-label="www.+2348064536814.Whatsapp.com">WA</a>
+            <a href="www.Ammega-Model-School.Facebook.com" aria-label="Facebook">FB</a>
+        </div>
+    </div>
+</div>
+  <footer class="fee-footer">
+    <p>&copy; 2026 Ammega Model School. All rights reserved. Financial structures are subject to board review annually.</p>
+  </footer>
+
+</body>
+</html>
